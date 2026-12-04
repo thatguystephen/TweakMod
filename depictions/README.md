@@ -15,24 +15,27 @@ Irisin fetch it when the package's page opens, so new notes need no rebuild.
 Add each version's notes when its release build is published:
 
 ```sh
+perl scripts/changelog.pl init <package id>                      # a package's first depiction
 perl scripts/changelog.pl add <package id> <version> notes.md   # or - for stdin
 perl scripts/changelog.pl show <package id> [<version>]          # print the notes
 perl scripts/changelog.pl list <package id>                      # versions and dates
 perl scripts/changelog.pl format <package id>                    # check a hand edit
 ```
 
-`add` puts the entry at the top, sets the Details tab's **Version** and
-**Updated** rows, and refuses a version already listed or older than the
-newest. On every push, `scripts/update-repository.sh` runs
+`init` starts a package's depiction from its newest control in `debs/`
+(description, version, requirements, author, an empty Changelog tab and
+`index.html`). `add` puts the entry at the top, sets the Details tab's
+**Version** and **Updated** rows, and refuses a version already listed or
+older than the newest. On every push, `scripts/update-repository.sh` runs
 `changelog.pl check`: a depiction a package manager would not draw fails the
-build, and a published version without an entry is a warning on the run.
+build, a published version without an entry is a warning on the run, and a
+package with no depiction is a notice.
 
 ## Web depiction
 
 `index.html` draws `depiction.json` with the shared `depiction.js` and
-`depiction.css`, so the web page and the native page always match. Copy
-Grout's `index.html` for a new package and change its `data-name` and
-`<title>`.
+`depiction.css`, so the web page and the native page always match. `init`
+writes it for a new package.
 
 A package shows these pages only when its control names them: in its
 Apelin project, `package.depiction` (`…/depictions/<package id>/`) and

@@ -6,9 +6,15 @@ only when the user asks.
 
 ## Publishing a release: changelog first
 
-Every published version of a package that has
-`depictions/<package id>/depiction.json` gets a changelog entry:
+Every published version of every package gets a changelog entry in
+`depictions/<package id>/depiction.json`:
 
+0. A package with no depiction yet gets one before its release build:
+   `perl scripts/changelog.pl init <package id>` (Details from its newest
+   control in `debs/`, an empty Changelog tab, the web page), and in its
+   Apelin project `package.depiction` (`…/depictions/<package id>/`) and
+   `package.sileoDepiction` (`…/depiction.json`), so the build names them.
+   For a package whose project isn't on this device, say so to the user.
 1. Write the version's notes in Markdown, one line per user-visible change,
    from the project's commits since the previous published version. Only what
    the user saw work or what the release really contains; nothing internal

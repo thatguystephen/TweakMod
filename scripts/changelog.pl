@@ -5,6 +5,10 @@
 # web. A package manager fetches the depiction when its page opens, so a new
 # entry needs no rebuild of the package.
 #
+#   perl scripts/changelog.pl init PACKAGE
+#       Starts the depiction of a package that has none, from its newest
+#       control in debs/: a Details tab (description, version, requirements,
+#       author), an empty Changelog tab, and index.html for the web.
 #   perl scripts/changelog.pl add PACKAGE VERSION NOTES.md|- [--date YYYY-MM-DD]
 #       Adds VERSION's notes (Markdown, from a file or stdin) at the top of the
 #       Changelog tab and sets the Details tab's Version and Updated rows.
@@ -49,7 +53,8 @@ my %known_views = map { $_ => 1 } qw(
 );
 
 sub usage {
-  die "usage: changelog.pl add PACKAGE VERSION NOTES.md|- [--date YYYY-MM-DD]\n"
+  die "usage: changelog.pl init PACKAGE\n"
+    . "       changelog.pl add PACKAGE VERSION NOTES.md|- [--date YYYY-MM-DD]\n"
     . "       changelog.pl show PACKAGE [VERSION]\n"
     . "       changelog.pl list PACKAGE\n"
     . "       changelog.pl check PACKAGES\n"
@@ -186,15 +191,68 @@ sub display_date {
   return sprintf '%s %d, %d', $months[$m - 1], $d, $y;
 }
 
+sub row { my ($title, $text) = @_; return { class => 'DepictionTableTextView', title => $title, text => $text } }
+
+# Sets the Details row titled TITLE; when there is none, adds it right after
+# the row titled AFTER, if given and found.
 sub set_row {
-  my ($doc, $title, $text) = @_;
+  my ($doc, $title, $text, $after) = @_;
+  my $found;
   for my $tab (@{ $doc->{tabs} }) {
     for my $view (@{ $tab->{views} }) {
-      $view->{text} = $text
-        if $view->{class} eq 'DepictionTableTextView' && ($view->{title} // '') eq $title;
+      next unless $view->{class} eq 'DepictionTableTextView' && ($view->{title} // '') eq $title;
+      $view->{text} = $text;
+      $found = 1;
+    }
+  }
+  return if $found || !defined $after;
+  for my $tab (@{ $doc->{tabs} }) {
+    my $views = $tab->{views};
+    for my $i (0 .. $#$views) {
+      next unless $views->[$i]{class} eq 'DepictionTableTextView' && ($views->[$i]{title} // '') eq $after;
+      splice @$views, $i + 1, 0, row($title, $text);
+      return;
     }
   }
 }
+
+# A control file's fields; a continuation line joins its field after "\n".
+sub control_fields {
+  my ($text) = @_;
+  my (%field, $last);
+  for my $line (split /\n/, $text) {
+    if ($line =~ /\A([A-Za-z0-9-]+):[ \t]*(.*?)\s*\z/) { $last = $1; $field{$last} = $2 }
+    elsif (defined $last && $line =~ /\A[ \t]/) { $field{$last} .= "\n$line" }
+  }
+  return \%field;
+}
+
+# PACKAGE's newest control among debs/*.deb, and the architectures that
+# version is published for.
+sub published_control {
+  my ($package) = @_;
+  my $tmp = File::Temp->newdir(TEMPLATE => 'changelog.XXXXXX', DIR => -w '/var/tmp' ? '/var/tmp' : File::Spec->tmpdir);
+  local $ENV{TMPDIR} = "$tmp";    # dpkg-deb unpacks there
+  opendir my $dir, "$root/debs" or die "Cannot read debs/: $!\n";
+  my ($newest, %architectures);
+  for my $name (sort grep { /\.deb\z/ } readdir $dir) {
+    open my $in, '-|', 'dpkg-deb', '-f', "$root/debs/$name" or die "Cannot run dpkg-deb: $!\n";
+    my $text = do { local $/; <$in> };
+    close $in or die "dpkg-deb could not read debs/$name.\n";
+    utf8::decode($text);
+    my $field = control_fields($text);
+    next unless ($field->{Package} // '') eq $package && defined $field->{Version};
+    my $order = $newest ? compare_versions($field->{Version}, $newest->{Version}) : 1;
+    next if $order < 0;
+    %architectures = () if $order > 0;
+    $newest = $field if $order > 0;
+    $architectures{ $field->{Architecture} // '' } = 1;
+  }
+  die "No package $package in debs/.\n" unless $newest;
+  return ($newest, [sort keys %architectures]);
+}
+
+sub html { my ($text) = @_; $text =~ s/([&<>"])/'&#' . ord($1) . ';'/ge; return $text }
 
 sub annotate {
   my ($level, $message) = @_;
@@ -205,7 +263,84 @@ sub annotate {
 
 my $command = shift @ARGV // usage();
 
-if ($command eq 'add') {
+if ($command eq 'init') {
+  my ($package) = @ARGV;
+  usage() unless defined $package && @ARGV == 1;
+  my $path = depiction_path($package);
+  die rel($path) . " exists already.\n" if -e $path;
+  my ($control, $architectures) = published_control($package);
+
+  my ($summary, @long) = split /\n/, $control->{Description} // '';
+  my $description = join "\n", map { my $line = $_; $line =~ s/\A[ \t]//; $line eq '.' ? '' : $line } @long;
+  $description =~ s/\A\s+|\s+\z//g;
+  $description = $summary // '' unless length $description;
+  die "$package has no Description in its control.\n" unless length $description;
+
+  my ($firmware) = ($control->{Depends} // '') =~ /(?:\A|,)\s*firmware\s*\(\s*>=?\s*([0-9.]+)\s*\)/;
+  my %bootstrap = ('iphoneos-arm64' => 'rootless', 'iphoneos-arm64e' => 'roothide');
+  my $bootstraps = join ' and ', grep { defined } map { $bootstrap{$_} } @$architectures;
+  my $requires = join ', ', grep { length } (defined $firmware ? "iOS $firmware or later" : ''), $bootstraps;
+  my $author = $control->{Author} // $control->{Maintainer} // '';
+  $author =~ s/\s*<[^>]*>\s*//g;
+
+  my $doc = {
+    class => 'DepictionTabView',
+    minVersion => '0.4',
+    tabs => [
+      {
+        class => 'DepictionStackView',
+        tabname => 'Details',
+        views => [
+          { class => 'DepictionHeaderView', title => 'Description' },
+          { class => 'DepictionMarkdownView', markdown => $description, useSpacing => JSON::PP::true },
+          { class => 'DepictionSeparatorView' },
+          { class => 'DepictionHeaderView', title => 'Information' },
+          row('Version', $control->{Version}),
+          (length $requires ? row('Requires', $requires) : ()),
+          (length $author ? row('Author', $author) : ()),
+        ],
+      },
+      { class => 'DepictionStackView', tabname => 'Changelog', views => [] },
+    ],
+  };
+  mkdir dirname($path);
+  save($path, $doc);
+  print "Started ", rel($path), " from $package $control->{Version} in debs/.\n";
+
+  my $page = dirname($path) . '/index.html';
+  if (-e $page) {
+    print rel($page), " exists already; left as it is.\n";
+  }
+  else {
+    my $name = html($control->{Name} // $package);
+    my $icon = -f dirname($path) . '/icon.png' ? 'icon.png' : $control->{Icon} // '';
+    $icon = $icon =~ m{\A(?:https://\S+|icon\.png)\z} ? ' data-icon="' . html($icon) . '"' : '';
+    open my $out, '>:encoding(UTF-8)', $page or die "Cannot write $page: $!\n";
+    print {$out} <<"HTML";
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$name</title>
+  <link rel="stylesheet" href="../depiction.css">
+</head>
+<body>
+  <!-- Drawn from depiction.json by ../depiction.js: edit that file, not this one. -->
+  <main id="depiction" data-name="$name"$icon>
+    <noscript><p class="label">Open $name in Sileo or Irisin to see its details and changelog.</p></noscript>
+  </main>
+  <script src="../depiction.js"></script>
+</body>
+</html>
+HTML
+    close $out or die "Cannot write $page: $!\n";
+    print "Wrote ", rel($page), ".\n";
+  }
+  print "Next: add the version's notes with `changelog.pl add`, and name the depiction in the package's\n",
+    "control (package.depiction and package.sileoDepiction in its Apelin project).\n";
+}
+elsif ($command eq 'add') {
   my ($date, @args) = (POSIX::strftime('%Y-%m-%d', localtime));
   while (@ARGV) {
     my $arg = shift @ARGV;
@@ -234,7 +369,7 @@ if ($command eq 'add') {
     { class => 'DepictionSubheaderView', title => "$version · $shown" },
     { class => 'DepictionMarkdownView', markdown => $notes, useSpacing => JSON::PP::true };
   set_row($doc, 'Version', $version);
-  set_row($doc, 'Updated', $shown);
+  set_row($doc, 'Updated', $shown, 'Version');
   save($path, $doc);
   print "Added $package $version ($shown) to " . rel($path) . ".\n";
 }
@@ -279,7 +414,10 @@ elsif ($command eq 'check') {
   }
   for my $package (sort keys %newest) {
     my $path = "$root/depictions/$package/depiction.json";
-    next unless -f $path;
+    unless (-f $path) {
+      annotate('notice', "$package has no depiction, so its releases have no changelog here: perl scripts/changelog.pl init $package");
+      next;
+    }
     my $doc = eval { load($path) };
     unless ($doc) { chomp(my $error = $@); annotate('error', $error); $failed = 1; next }
     my $version = $newest{$package}{version};
