@@ -8,7 +8,7 @@ on:
       - ".github/workflows/update-repository.yml"
       - "debs/**"
       - "depictions/**"
-      - "scripts/update-repository.sh"
+      - "scripts/**"
       - "CydiaIcon.png"
       - "index.html"
       - "sileo-featured.json"

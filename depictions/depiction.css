@@ -1,0 +1,56 @@
+:root {
+  --tint: #3a8c99;
+  --text: #1c1c1e;
+  --secondary: #6c6c70;
+  --background: #f2f2f7;
+  --card: #ffffff;
+  --separator: rgba(60, 60, 67, 0.18);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f2f2f7;
+    --secondary: #a1a1a6;
+    --background: #000000;
+    --card: #1c1c1e;
+    --separator: rgba(235, 235, 245, 0.18);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 680px; margin: 0 auto; padding: 20px 16px 40px; }
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+header .icon { width: 64px; height: 64px; border-radius: 14px; }
+h1 { font-size: 26px; margin: 0; }
+h2 { font-size: 20px; margin: 22px 0 8px; }
+h3 { font-size: 15px; margin: 20px 0 4px; color: var(--tint); }
+section { background: var(--card); border-radius: 12px; padding: 4px 16px 16px; }
+section > h2:first-child, section > h3:first-child { margin-top: 14px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.tabs button {
+  flex: 1; padding: 8px; border: 0; border-radius: 9px;
+  background: var(--card); color: var(--text); font: inherit; font-weight: 600;
+}
+.tabs button.selected { background: var(--tint); color: #ffffff; }
+.markdown p { margin: 8px 0; }
+.markdown ul { margin: 6px 0; padding-left: 20px; }
+.markdown li { margin: 3px 0; }
+.markdown a { color: var(--tint); }
+.markdown code { font: 14px ui-monospace, Menlo, monospace; }
+hr { border: 0; border-top: 1px solid var(--separator); margin: 16px 0; }
+.row {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 9px 0; border-bottom: 1px solid var(--separator);
+}
+.row:last-child { border-bottom: 0; }
+.row-title { color: var(--secondary); }
+.row-text { text-align: right; }
+.label { color: var(--secondary); }
+.spacer { height: 16px; }
+.image { max-width: 100%; border-radius: 10px; }

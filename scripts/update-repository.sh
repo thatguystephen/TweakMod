@@ -48,6 +48,11 @@ awk '
   }
 ' "$work_dir/Packages"
 
+# A package with a native depiction keeps its changelog there: fail on a
+# depiction no package manager would draw, and warn when the newest version
+# published has no entry (scripts/changelog.pl).
+perl scripts/changelog.pl check "$work_dir/Packages"
+
 xz -9e -c "$work_dir/Packages" > "$work_dir/Packages.xz"
 mkdir -p "$work_dir/indexes"
 cp "$work_dir/Packages" "$work_dir/Packages.xz" "$work_dir/indexes/"

@@ -1,0 +1,81 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Details",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "Description"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Grout fills the gaps between your themes and your apps: the icons no theme file can reach. It draws the art your Reva and SPACE themes already have, through Mikkyy Pro, at the place each app actually renders it. Grout ships no theme art of its own.\n\nEvery fix has **Automatic**, **On** and **Off** in **Settings ▸ Tweaks ▸ Grout**, next to **Diagnostics**. A change applies the next time its app opens.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Coverage"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **YouTube:** Play and Pause, Skip 10 seconds, Like and Dislike, player menus, video and playlist menus, Community posts, the search channel card, the Explore drawer, Queue Like and Dislike, and Settings rows.\n- **YouTube Music:** themed icons keep the theme's gray; the Now Playing Like.\n- **Settings:** Accessibility, Privacy & Security, Apple Account, and Wallet & Apple Pay rows.\n- **SoundCloud:** the SwiftUI icons in Home rows, track menus and sheets.\n- **Facebook:** the downloaded side menu, Profile and Saved glyphs.\n- **Home Screen:** Hazen folder art in Home Screen folders and App Library, with Apple's own crossfade.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Information"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "1.0.1",
+          "title": "Version"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "Dec 4, 2026",
+          "title": "Updated"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "iOS 16.0 or later, rootless",
+          "title": "Requires"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "Mikkyy Pro, Reva, SPACE",
+          "title": "Works with"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "Stephen Brown",
+          "title": "Author"
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Changelog",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.0.1 · Dec 4, 2026"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "First release on TweakMod.\n\n- Themed icons for YouTube, YouTube Music, Settings, SoundCloud and Facebook, drawn from your Reva and SPACE art.\n- Hazen folder art in Home Screen folders and App Library, fading with Apple's crossfade on open and close.\n- Facebook's downloaded glyphs are matched by shape to your theme's art.\n- YouTube menus keep their icons the same with Diagnostics on or off.\n- Automatic, On and Off for every fix, plus Diagnostics, in Settings ▸ Tweaks ▸ Grout.",
+          "useSpacing": true
+        }
+      ]
+    }
+  ],
+  "tintColor": "#3A8C99"
+}

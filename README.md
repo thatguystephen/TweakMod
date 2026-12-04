@@ -16,5 +16,9 @@ Add `https://thatguystephen.github.io/TweakMod/` in Irisin.
 - `depictions/<package id>/` holds a package's depiction, icon and
   banner; `sileo-featured.json` the banners Irisin shows at the top of the
   source; `CydiaIcon.png`, when present, the source's icon.
+- Each package with a depiction keeps its changelog in
+  `depictions/<package id>/depiction.json`; add a version's notes with
+  `perl scripts/changelog.pl add` when it is published (see
+  `depictions/README.md`).
 
 Pages may serve the previous index for up to ten minutes after a push.
