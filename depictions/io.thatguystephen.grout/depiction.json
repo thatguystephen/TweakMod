@@ -36,12 +36,12 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "1.0.1",
+          "text": "1.1.0",
           "title": "Version"
         },
         {
           "class": "DepictionTableTextView",
-          "text": "Dec 4, 2026",
+          "text": "Dec 5, 2026",
           "title": "Updated"
         },
         {
@@ -65,6 +65,15 @@
       "class": "DepictionStackView",
       "tabname": "Changelog",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.1.0 · Dec 5, 2026"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- New: Proton Mail support. Its toolbar, sheet, settings and contact icons follow your SPACE theme.\n- New: Learn This App on each app's page. Grout remembers the app version it was set up for and tells you when an update changed the app's code or icon catalog.\n- Facebook: the notifications bell rings in your theme's art instead of the stock bell.\n- Facebook: the Profile icons that Facebook sends from its server now use your theme's art.\n- YouTube: the More row's chevron in player settings is sized to match your theme, and the watch page's More button is themed from its first frame.\n- YouTube: player settings and the video ⋯ menus open with less overhead from Grout.",
+          "useSpacing": true
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "1.0.1 · Dec 4, 2026"
