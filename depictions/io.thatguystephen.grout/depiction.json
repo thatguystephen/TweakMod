@@ -36,12 +36,12 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "1.1.0",
+          "text": "1.1.1",
           "title": "Version"
         },
         {
           "class": "DepictionTableTextView",
-          "text": "Dec 5, 2026",
+          "text": "Dec 6, 2026",
           "title": "Updated"
         },
         {
@@ -65,6 +65,15 @@
       "class": "DepictionStackView",
       "tabname": "Changelog",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.1.1 · Dec 6, 2026"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- App icons now get your icon theme's overlay outside the Home Screen too: notifications, the app switcher, QuickLaunch, Search and Siri Suggestions, Search › Files results, and the share sheet.\n- The overlay follows the mask theme you pick in Mikkyy Pro (Selected Icon Mask), and changes when you change it.\n- Light-coloured app icons (white or pale) now get your theme's mask in Search, the share sheet, notifications and Settings instead of Apple's rounded square.\n- Search: Calendar rows show the theme's calendar icon with today's date, and Shortcuts glyphs use SPACE art.\n- Settings row fixes (Accessibility, Privacy & Security, Apple Account, Wallet) no longer depend on Diagnostics being on.\n- Stability and cleanup: unused investigation code removed; diagnostic switches renamed.",
+          "useSpacing": true
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "1.1.0 · Dec 5, 2026"
