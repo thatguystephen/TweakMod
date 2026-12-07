@@ -24,7 +24,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **YouTube:** Play and Pause, Skip 10 seconds, Like and Dislike, player menus, video and playlist menus, Community posts, the search channel card, the Explore drawer, Queue Like and Dislike, and Settings rows.\n- **YouTube Music:** themed icons keep the theme's gray; the Now Playing Like.\n- **Settings:** Accessibility, Privacy & Security, Apple Account, and Wallet & Apple Pay rows.\n- **SoundCloud:** the SwiftUI icons in Home rows, track menus and sheets.\n- **Facebook:** the downloaded side menu, Profile and Saved glyphs, and the ringing notifications bell.\n- **Proton Mail:** the SwiftUI toolbar, sheet, settings and contact icons.\n- **Home Screen:** Hazen folder art in Home Screen folders and App Library, with Apple's own crossfade.\n- **Beyond the Home Screen:** your icon theme's overlay on app icons in notifications, the app switcher, QuickLaunch, Search and Siri Suggestions, Search › Files results, and the share sheet, following the mask you pick in Mikkyy Pro.\n- **Light app icons:** white and pale icons take your theme's mask instead of Apple's rounded square in Search, the share sheet, notifications and Settings.\n- **Search:** Calendar rows with the theme's calendar icon and today's date, and Shortcuts glyphs in SPACE art.",
+          "markdown": "- **YouTube:** Play and Pause, Skip 10 seconds, Like and Dislike, player menus, video and playlist menus, Community posts, the search channel card, the Explore drawer, Queue Like and Dislike, and Settings rows.\n- **YouTube Music:** themed icons keep the theme's gray; the Now Playing Like.\n- **Settings:** Accessibility, Privacy & Security, Apple Account, and Wallet & Apple Pay rows.\n- **SoundCloud:** the SwiftUI icons in Home rows, track menus and sheets.\n- **Facebook:** the downloaded side menu, Profile and Saved glyphs, and the ringing notifications bell.\n- **Proton Mail:** the SwiftUI toolbar, sheet, settings and contact icons.\n- **Weather:** SwiftUI symbols, the °C/°F menu, and app-specific icons use your selected theme artwork.\n- **Dynamic Island Now Playing:** transport controls and the Favorite star use theme artwork in the Dynamic Island only, not on the Lock Screen or in Control Center.\n- **App Library:** the icon-effect shadow returns when you scroll back to a reused app icon.\n- **Home Screen:** Hazen folder art in Home Screen folders and App Library, with Apple's own crossfade.\n- **Beyond the Home Screen:** your icon theme's overlay on app icons in notifications, the app switcher, QuickLaunch, Search and Siri Suggestions, Search › Files results, and the share sheet, following the mask you pick in Mikkyy Pro.\n- **Light app icons:** white and pale icons take your theme's mask instead of Apple's rounded square in Search, the share sheet, notifications and Settings.\n- **Search:** Calendar rows with the theme's calendar icon and today's date, and Shortcuts glyphs in SPACE art.",
           "useSpacing": true
         },
         {
@@ -36,12 +36,12 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "1.1.1",
+          "text": "1.1.2",
           "title": "Version"
         },
         {
           "class": "DepictionTableTextView",
-          "text": "Dec 6, 2026",
+          "text": "Dec 7, 2026",
           "title": "Updated"
         },
         {
@@ -65,6 +65,15 @@
       "class": "DepictionStackView",
       "tabname": "Changelog",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.1.2 · Dec 7, 2026"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Weather uses theme artwork for SwiftUI symbols, the °C/°F menu, and app-specific icons.\n- Dynamic Island Now Playing uses themed transport controls and a themed Favorite star. This does not change Lock Screen or Control Center controls.\n- App Library restores the icon-effect shadow when you scroll back to an icon.\n- Learn This App picks up new fixes and catalogs even when the app itself hasn’t changed.\n- Rule packs can refer to a system framework’s Assets.car.\n- Artwork comes from your selected themes; Grout doesn’t bundle it.",
+          "useSpacing": true
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "1.1.1 · Dec 6, 2026"
