@@ -1,0 +1,75 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Details",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "Description"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "After each jailbreak, ModemWatch checks whether the cellular modem came back up, and restarts CommCenter if it is stuck, so the SIM, LTE and the Cellular settings return without a reboot.\n\nDopamine ends every jailbreak with a userspace reboot. CommCenter comes back, but the baseband modem may not: the SIM reads NotReady, there is no LTE, and **Settings ▸ Cellular** shrinks to the SIM list.\n\nModemWatch's LaunchDaemon runs once after each jailbreak. Once CommCenter has run 60 seconds, it checks the modem's boot stage, the SIM, registration and Airplane Mode three times, 10 seconds apart. Only if the modem is stuck every time does it restart CommCenter, at most twice, then it exits. While Airplane Mode is on, it leaves everything alone.\n\nRun `modemwatch --check` in a terminal (no root needed) to see the modem's state and what ModemWatch would do, without changing anything.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Coverage"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- iOS 17.3, Dopamine rootless (tested on iPhone 14 Pro).\n\n**Known limit:** if the jailbreak runs with Airplane Mode on, ModemWatch checks once and exits; it doesn't wait for Airplane Mode to be turned off.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Information"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "0.1.2",
+          "title": "Version"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "Dec 9, 2026",
+          "title": "Updated"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "iOS 16.0 or later, rootless",
+          "title": "Requires"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "Stephen Brown",
+          "title": "Author"
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Changelog",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "0.1.2 · Dec 9, 2026"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "First release.\n\n- A LaunchDaemon that runs once after each Dopamine jailbreak: once CommCenter has run 60 seconds, it checks the modem's boot stage, the SIM, registration and Airplane Mode three times, 10 seconds apart, and restarts CommCenter only if the modem is stuck every time, at most twice.\n- `modemwatch --check` (no root needed) prints the modem's state and what ModemWatch would do, without changing anything.\n- Leaves everything alone while Airplane Mode is on.",
+          "useSpacing": true
+        }
+      ]
+    }
+  ]
+}
