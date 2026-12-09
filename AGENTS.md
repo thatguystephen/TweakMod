@@ -11,8 +11,10 @@ Every published version of every package gets a changelog entry in
 
 0. A package with no depiction yet gets one before its release build:
    `perl scripts/changelog.pl init <package id>` (Details from its newest
-   control in `debs/`, an empty Changelog tab, the web page), and in its
-   Apelin project `package.depiction` (`…/depictions/<package id>/`) and
+   control in `debs/`, an empty Changelog tab, the web page); for a first
+   release, which is not in `debs/` yet, add `--deb <release build's .deb>`
+   to read its control where the build left it, without copying it. In its
+   Apelin project set `package.depiction` (`…/depictions/<package id>/`) and
    `package.sileoDepiction` (`…/depiction.json`), so the build names them.
    For a package whose project isn't on this device, say so to the user.
 1. Write the version's notes in Markdown, one line per user-visible change,

@@ -5,10 +5,12 @@
 # web. A package manager fetches the depiction when its page opens, so a new
 # entry needs no rebuild of the package.
 #
-#   perl scripts/changelog.pl init PACKAGE
+#   perl scripts/changelog.pl init PACKAGE [--deb FILE.deb]
 #       Starts the depiction of a package that has none, from its newest
 #       control in debs/: a Details tab (description, version, requirements,
-#       author), an empty Changelog tab, and index.html for the web.
+#       author), an empty Changelog tab, and index.html for the web. A package's
+#       first release is not in debs/ until it is published: --deb reads the
+#       control of that release build where it is, and copies nothing.
 #   perl scripts/changelog.pl add PACKAGE VERSION NOTES.md|- [--date YYYY-MM-DD]
 #       Adds VERSION's notes (Markdown, from a file or stdin) at the top of the
 #       Changelog tab and sets the Details tab's Version and Updated rows.
@@ -53,7 +55,7 @@ my %known_views = map { $_ => 1 } qw(
 );
 
 sub usage {
-  die "usage: changelog.pl init PACKAGE\n"
+  die "usage: changelog.pl init PACKAGE [--deb FILE.deb]\n"
     . "       changelog.pl add PACKAGE VERSION NOTES.md|- [--date YYYY-MM-DD]\n"
     . "       changelog.pl show PACKAGE [VERSION]\n"
     . "       changelog.pl list PACKAGE\n"
@@ -227,20 +229,34 @@ sub control_fields {
   return \%field;
 }
 
-# PACKAGE's newest control among debs/*.deb, and the architectures that
-# version is published for.
-sub published_control {
-  my ($package) = @_;
+# A .deb's control fields, read with dpkg-deb.
+sub deb_control {
+  my ($path, $shown) = @_;
   my $tmp = File::Temp->newdir(TEMPLATE => 'changelog.XXXXXX', DIR => -w '/var/tmp' ? '/var/tmp' : File::Spec->tmpdir);
   local $ENV{TMPDIR} = "$tmp";    # dpkg-deb unpacks there
+  open my $in, '-|', 'dpkg-deb', '-f', $path or die "Cannot run dpkg-deb: $!\n";
+  my $text = do { local $/; <$in> };
+  close $in or die "dpkg-deb could not read $shown.\n";
+  utf8::decode($text);
+  return control_fields($text);
+}
+
+# PACKAGE's control from the release build FILE, or else its newest control
+# among debs/*.deb; and the architectures that version is published for.
+sub published_control {
+  my ($package, $deb) = @_;
+  if (defined $deb) {
+    die "Not a .deb: $deb\n" unless $deb =~ /\.deb\z/ && -f $deb;
+    my $field = deb_control($deb, $deb);
+    die "$deb is " . ($field->{Package} // 'no package') . ", not $package.\n"
+      unless ($field->{Package} // '') eq $package;
+    die "$deb has no Version in its control.\n" unless defined $field->{Version};
+    return ($field, [$field->{Architecture} // '']);
+  }
   opendir my $dir, "$root/debs" or die "Cannot read debs/: $!\n";
   my ($newest, %architectures);
   for my $name (sort grep { /\.deb\z/ } readdir $dir) {
-    open my $in, '-|', 'dpkg-deb', '-f', "$root/debs/$name" or die "Cannot run dpkg-deb: $!\n";
-    my $text = do { local $/; <$in> };
-    close $in or die "dpkg-deb could not read debs/$name.\n";
-    utf8::decode($text);
-    my $field = control_fields($text);
+    my $field = deb_control("$root/debs/$name", "debs/$name");
     next unless ($field->{Package} // '') eq $package && defined $field->{Version};
     my $order = $newest ? compare_versions($field->{Version}, $newest->{Version}) : 1;
     next if $order < 0;
@@ -248,7 +264,8 @@ sub published_control {
     $newest = $field if $order > 0;
     $architectures{ $field->{Architecture} // '' } = 1;
   }
-  die "No package $package in debs/.\n" unless $newest;
+  die "No package $package in debs/. For a first release, name its build: init $package --deb FILE.deb\n"
+    unless $newest;
   return ($newest, [sort keys %architectures]);
 }
 
@@ -264,11 +281,18 @@ sub annotate {
 my $command = shift @ARGV // usage();
 
 if ($command eq 'init') {
-  my ($package) = @ARGV;
-  usage() unless defined $package && @ARGV == 1;
+  my ($package, $deb, @args);
+  while (@ARGV) {
+    my $arg = shift @ARGV;
+    if ($arg eq '--deb') { $deb = shift @ARGV // usage() }
+    else { push @args, $arg }
+  }
+  ($package) = @args;
+  usage() unless defined $package && @args == 1;
   my $path = depiction_path($package);
   die rel($path) . " exists already.\n" if -e $path;
-  my ($control, $architectures) = published_control($package);
+  my ($control, $architectures) = published_control($package, $deb);
+  my $origin = defined $deb ? (File::Spec->splitpath($deb))[2] : 'debs/';
 
   my ($summary, @long) = split /\n/, $control->{Description} // '';
   my $description = join "\n", map { my $line = $_; $line =~ s/\A[ \t]//; $line eq '.' ? '' : $line } @long;
@@ -305,7 +329,7 @@ if ($command eq 'init') {
   };
   mkdir dirname($path);
   save($path, $doc);
-  print "Started ", rel($path), " from $package $control->{Version} in debs/.\n";
+  print "Started ", rel($path), " from $package $control->{Version} in $origin.\n";
 
   my $page = dirname($path) . '/index.html';
   if (-e $page) {

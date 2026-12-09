@@ -16,15 +16,18 @@ Add each version's notes when its release build is published:
 
 ```sh
 perl scripts/changelog.pl init <package id>                      # a package's first depiction
+perl scripts/changelog.pl init <package id> --deb <release.deb>  # …before its first release is in debs/
 perl scripts/changelog.pl add <package id> <version> notes.md   # or - for stdin
 perl scripts/changelog.pl show <package id> [<version>]          # print the notes
 perl scripts/changelog.pl list <package id>                      # versions and dates
 perl scripts/changelog.pl format <package id>                    # check a hand edit
 ```
 
-`init` starts a package's depiction from its newest control in `debs/`
-(description, version, requirements, author, an empty Changelog tab and
-`index.html`). `add` puts the entry at the top, sets the Details tab's
+`init` starts a package's depiction (description, version, requirements,
+author, an empty Changelog tab and `index.html`) from its newest control in
+`debs/`; for a first release, not in `debs/` until it is published, `--deb`
+reads the control of its release build where Apelin left it, copying
+nothing. `add` puts the entry at the top, sets the Details tab's
 **Version** and **Updated** rows, and refuses a version already listed or
 older than the newest. On every push, `scripts/update-repository.sh` runs
 `changelog.pl check`: a depiction a package manager would not draw fails the
