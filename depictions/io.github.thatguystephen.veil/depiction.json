@@ -36,7 +36,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "0.2.6",
+          "text": "0.2.7",
           "title": "Version"
         },
         {
@@ -62,7 +62,7 @@
       "views": [
         {
           "class": "DepictionSubheaderView",
-          "title": "0.2.6 · Dec 13, 2026"
+          "title": "0.2.7 · Dec 13, 2026"
         },
         {
           "class": "DepictionMarkdownView",
