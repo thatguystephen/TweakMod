@@ -1,0 +1,103 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Details",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "Description"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "LaetusFix removes the extra iOS keycaps and shadows that cover your keyboard artwork. The native letters and tap targets stay in place.\n\nIt extends [SparkDev’s Laetus](https://www.sparkdev.me/package/com.spark.laetus). **There’s no separate LaetusFix settings pane**, and no theme is included.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Set up your keyboard"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Install Laetus and LaetusFix, then respring. Open **Settings → Tweaks → Laetus**.\n\n- Enable Laetus and select an image theme with keyboard artwork.\n- Turn on **Hide key caps** and **Hide key shadows** together.\n- Leave **Advanced → Hide keys** off so the letters stay visible.\n\nTap the test field below **Advanced** on the main Laetus page to preview the keyboard.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "App Library and Spotlight"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "In Laetus, open **Advanced → App Library → Keyboard background**.\n\n- **Match App Library** (default) fades the app list behind the keyboard.\n- **Transparent** keeps the list visible.\n- For other styles, choose **Ultra Thin Dark**, **Thin Dark**, **Regular Dark** or **Adaptive**.\n\nClose and reopen App Library search to apply a new style. No respring is needed. Spotlight stays transparent on supported themes, and apps keep their themed backgrounds.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Coverage"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**iOS 17.3.x only.** Some artwork fixes depend on screen size and the theme’s key layout.\n\nDevelopment testing on an iPhone 14 Pro running iOS 17.3 with Laetus 3.5.1-rootless covered themed keys, search transitions, the updated settings pages and the keyboard test field. The RootHide package was built but has not been tested on a device.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Information"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "0.2.2",
+          "title": "Version"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "Dec 14, 2026",
+          "title": "Updated"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "iOS 17.3.x only",
+          "title": "Requires"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "SparkDev’s Laetus",
+          "title": "Dependency"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "Rootless and RootHide",
+          "title": "Packages"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "text": "Stephen Brown",
+          "title": "Author"
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Changelog",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "0.2.2 · Dec 14, 2026"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Remove overlapping stock keycaps and shadows while keeping native letters and tap targets.\n- Align supported theme artwork with extra keys beside Space and Go in Safari and other apps.\n- Fix solid key pop-ups on affected themes and restore themed keys after switching back from emoji.\n- Keep Spotlight transparent on supported themes without changing backgrounds in apps.\n- Choose from six App Library keyboard backgrounds and avoid flashes when opening or dismissing search.\n- Make Laetus’s main and Advanced pages easier to read with wrapping labels, colour swatches and a keyboard test field.",
+          "useSpacing": true
+        }
+      ]
+    }
+  ]
+}
