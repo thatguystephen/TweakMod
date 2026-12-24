@@ -12,7 +12,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "LaetusFix removes the extra iOS keycaps and shadows that cover your keyboard artwork. It adapts compatible image themes to email and URL keyboards and numeric pads while keeping the native labels and tap targets in place.\n\n**Requires [SparkDev’s Laetus](https://www.sparkdev.me/package/com.spark.laetus) and iOS 17.3.x.** Configure everything in Laetus itself. There’s no separate LaetusFix settings pane or bundled theme.",
+          "markdown": "LaetusFix removes the extra iOS keycaps and shadows that cover your keyboard artwork. It adapts compatible artwork to email, URL and social keyboards and numeric pads while keeping the native labels and tap targets in place. In automatic mode, the artwork follows your light and dark presets.\n\n**Requires [SparkDev’s Laetus](https://www.sparkdev.me/package/com.spark.laetus) and iOS 17.3.x.** Configure everything in Laetus itself. There’s no separate LaetusFix settings pane or bundled theme.",
           "useSpacing": true
         },
         {
@@ -21,7 +21,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Install Laetus and LaetusFix, then respring. Open **Settings → Tweaks → Laetus**.\n\n- Enable Laetus and select an image theme with keyboard artwork.\n- Turn on **Hide key caps** and **Hide key shadows** together.\n- Leave **Advanced → Hide keys** off so the letters stay visible.\n\nTap the test field below **Advanced** on the main Laetus page to preview the keyboard.",
+          "markdown": "Install Laetus and LaetusFix, then respring. Open **Settings → Tweaks → Laetus** and enable Laetus.\n\n- Turn on **Hide key caps** and **Hide key shadows** together.\n- Leave **Advanced → Hide keys** off so the letters stay visible.\n\n**Automatic:** Choose a theme with keyboard artwork for each preset, light and dark. Laetus switches between them as your appearance changes.\n\n**Manual:** Choosing a theme manually overrides both presets. Laetus shows when this override is active. Tap **Return to automatic themes** to use your presets again without resetting other settings.\n\nTap the test field below **Advanced** on the main Laetus page to preview the keyboard.",
           "useSpacing": true
         },
         {
@@ -42,7 +42,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "**iOS 17.3.x only.** LaetusFix generates the new layouts in memory from your theme’s 1179 × 873 px (@3x) portrait artwork. No layout variants are bundled. Results depend on the screen size and the theme’s key layout.\n\n**Tested on device:** Coolwcat Dark v2 on an iPhone 14 Pro running iOS 17.3 (rootless). Testing covered local native and WebKit test fields, decimal input in an alert and App Library search.\n\n**Not verified on device:** URL key positions were checked by replaying the layout. Embedded Safari, password fields, landscape layouts, other themes and RootHide also remain unverified on device.",
+          "markdown": "**iOS 17.3.x only.** LaetusFix generates layout variants in memory from your theme’s 1179 × 873 px (@3x) portrait artwork. No variants are bundled. Results depend on screen size and the theme’s key layout.\n\n**Tested in portrait:** iPhone 14 Pro, iOS 17.3 (rootless), Laetus 3.5.1 and Relay. On-device tests covered URL, email, keypad, social and ASCII layouts, switching from light to dark and back in a test window, App Library and Bandcamp in light mode.\n\n**Spotlight:** Letters, numbers and symbols were tested after a reload. The cause of the occasional keyboard theme fallback is still unclear. Changing the selected presets while Spotlight is running hasn’t been verified.\n\n**Also unverified:** Landscape, secure text fields, embedded Safari and RootHide.",
           "useSpacing": true
         },
         {
@@ -54,7 +54,7 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "0.3.0",
+          "text": "0.3.1",
           "title": "Version"
         },
         {
@@ -88,6 +88,15 @@
       "class": "DepictionStackView",
       "tabname": "Changelog",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "0.3.1 · Dec 24, 2026"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Show when a manual theme overrides Laetus presets and let you return to automatic themes without resetting other settings.\n- Keep keyboard artwork in sync with the light or dark preset when appearance changes.\n- Apply the same layout adjustments to compatible themes in Spotlight and App Library as in apps.\n- Separate the @ and # keys on social keyboards.\n- Give the wide 123/ABC switcher a single keycap when there’s no emoji key.",
+          "useSpacing": true
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "0.3.0 · Dec 24, 2026"
