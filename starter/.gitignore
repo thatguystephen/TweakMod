@@ -1,0 +1,10 @@
+.theos/
+packages/
+build/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.deb
+*.p12
+*.mobileprovision
+*.p8
