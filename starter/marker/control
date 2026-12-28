@@ -1,0 +1,9 @@
+Package: com.thatguystephen.tweakmod.marker
+Name: TweakMod Marker
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: Reports package loading inside the TweakMod sample app.
+Maintainer: thatguystephen
+Author: thatguystephen
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 15.0)

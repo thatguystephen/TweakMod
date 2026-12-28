@@ -1,0 +1,38 @@
+name: Build TweakMod starter
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      THEOS: ${{ github.workspace }}/.theos-toolchain
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Check app and marker settings
+        run: python3 starter/ci/check.py
+      - name: Check out Theos with its build tools
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: theos/theos
+          ref: 5280bd038207e14f8bd76f5417aa2fe641c03228
+          path: .theos-toolchain
+          submodules: recursive
+          persist-credentials: false
+      - name: Install Theos prerequisites and package inspector
+        run: brew install ldid xz dpkg
+      - name: Build and inspect both packages
+        run: bash starter/ci/build.sh
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: TweakMod-unsigned-${{ github.run_id }}
+          path: starter/build/artifacts/
+          if-no-files-found: error
+          retention-days: 7
