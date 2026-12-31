@@ -24,7 +24,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **YouTube:** Play and Pause, Skip 10 seconds, Like and Dislike, player menus, video and playlist menus, Community posts, the search channel card, the Explore drawer, Queue Like and Dislike, and Settings rows.\n- **YouTube Music:** themed icons keep the theme's gray; the Now Playing Like.\n- **Settings:** Accessibility, Privacy & Security, Apple Account, and Wallet & Apple Pay rows.\n- **SoundCloud:** the SwiftUI icons in Home rows, track menus and sheets.\n- **Facebook:** the downloaded side menu, Profile and Saved glyphs, and the ringing notifications bell.\n- **Proton Mail:** the SwiftUI toolbar, sheet, settings and contact icons.\n- **Weather:** SwiftUI symbols, the °C/°F menu, and app-specific icons use your selected theme artwork.\n- **Dynamic Island Now Playing:** transport controls and the Favorite star use theme artwork in the Dynamic Island only, not on the Lock Screen or in Control Center.\n- **App Library:** the icon-effect shadow returns when you scroll back to a reused app icon.\n- **Home Screen:** Hazen folder art in Home Screen folders and App Library, with Apple's own crossfade.\n- **Beyond the Home Screen:** your icon theme's overlay on app icons in notifications, the app switcher, QuickLaunch, Search and Siri Suggestions, Search › Files results, and the share sheet, following the mask you pick in Mikkyy Pro.\n- **Light app icons:** white and pale icons take your theme's mask instead of Apple's rounded square in Search, the share sheet, notifications and Settings.\n- **Search:** Calendar rows with the theme's calendar icon and today's date, and Shortcuts glyphs in SPACE art.",
+          "markdown": "- **Universal:** UIKit apps can theme SF Symbols and fit named images to the requested size. App extensions get size fitting only. Universal symbol rendering excludes SpringBoard. The `grout-wanted` command tracks which symbols apps request.\n- **YouTube:** Play and Pause, Skip 10 seconds, Like and Dislike, player menus, video and playlist menus, Community posts, the search channel card, the Explore drawer, Queue Like and Dislike, and Settings rows.\n- **YouTube Music:** themed icons keep the theme's gray; the Now Playing Like.\n- **Settings:** Accessibility, Privacy & Security, Apple Account, and Wallet & Apple Pay rows.\n- **SoundCloud:** the SwiftUI icons in Home rows, track menus and sheets.\n- **Facebook:** the downloaded side menu, Profile and Saved glyphs, and the ringing notifications bell.\n- **Proton Mail:** SwiftUI toolbar, sheet, settings and contact icons, SF Symbols drawn by RenderBox (including the sidebar star), and downloaded icons in Subscriptions rows.\n- **Weather:** SwiftUI symbols, the °C/°F menu, and app-specific icons use your selected theme artwork.\n- **Dynamic Island Now Playing:** transport controls and the Favorite star use theme artwork in the Dynamic Island only, not on the Lock Screen or in Control Center.\n- **App Library:** the icon-effect shadow returns when you scroll back to a reused app icon.\n- **Home Screen:** Hazen folder art in Home Screen folders and App Library, with Apple's own crossfade.\n- **Beyond the Home Screen:** your icon theme's overlay on app icons in notifications, the app switcher, QuickLaunch, Search and Siri Suggestions, Search › Files results, and the share sheet, following the mask you pick in Mikkyy Pro.\n- **Light app icons:** white and pale icons take your theme's mask instead of Apple's rounded square in Search, the share sheet, notifications and Settings.\n- **Search:** Calendar rows with the theme's calendar icon and today's date, and Shortcuts glyphs in SPACE art.",
           "useSpacing": true
         },
         {
@@ -36,12 +36,12 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "1.1.2",
+          "text": "1.2.0",
           "title": "Version"
         },
         {
           "class": "DepictionTableTextView",
-          "text": "Dec 7, 2026",
+          "text": "Dec 31, 2026",
           "title": "Updated"
         },
         {
@@ -65,6 +65,15 @@
       "class": "DepictionStackView",
       "tabname": "Changelog",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "1.2.0 · Dec 31, 2026"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Universal rendering & demand tracking:** Integrates universal SF Symbol rendering and named-image size fitting across UIKit apps (app extensions receive size fitting only; SpringBoard is excluded from universal rendering), and ships `grout-wanted` for tracking symbol demand.\n- **Settings / RenderBox stability:** Fixes a crash in Settings and other RenderBox symbol hosts on 0-group symbol updates by gating private update reads on single-group updates and tracking animator update lifecycles safely.\n- **Proton Mail:** Enables shared RenderBox SF Symbol routing (including per-name folder preference for the sidebar star) and adds remote-icon routing for Subscription rows (`protonmail.payments`). (Theme art itself stays in SPACE, outside the Grout package.)\n- **YouTube:**\n  - Dislike (Watch & Community): Adds 24pt Community Posts Dislike support on the post renderer, stages fullscreen Watch Dislike across expansion and reentry, resumes verified backings synchronously on reattachment, and guards against silent Texture commit reversions.\n  - Watch More Download: Resolves preassembled Download rows independently of Report, translates Watch More Download at its owning Texture backing commit, and stops cleanly on terminal renderer refusals.\n  - Actions & player settings: Identifies fullscreen Save by native Add-to role, preserves native action backgrounds on Low Contrast Mode gray writes, scopes square Share protection to landscape, matches Home playlist roles across both 40pt sizes, resolves player capabilities independently, and fits the player settings More chevron on 24pt canvases.",
+          "useSpacing": true
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "1.1.2 · Dec 7, 2026"
