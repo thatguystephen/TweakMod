@@ -42,7 +42,7 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "**iOS 17.3.x only.** LaetusFix generates layout variants in memory from your theme’s 1179 × 873 px (@3x) portrait artwork. No variants are bundled. Results depend on screen size and the theme’s key layout.\n\n**Tested in portrait:** iPhone 14 Pro, iOS 17.3 (rootless), Laetus 3.5.1 and Relay. On-device tests covered URL, email, keypad, social and ASCII layouts, switching from light to dark and back in a test window, App Library and Bandcamp in light mode.\n\n**Spotlight:** Letters, numbers and symbols were tested after a reload. The cause of the occasional keyboard theme fallback is still unclear. Changing the selected presets while Spotlight is running hasn’t been verified.\n\n**Also unverified:** Landscape, secure text fields, embedded Safari and RootHide.",
+          "markdown": "**iOS 17.3.x only.** LaetusFix generates layout variants in memory from your theme’s 1179 × 873 px (@3x) portrait artwork. No variants are bundled. Results depend on screen size and the theme’s key layout.\n\n**Tested in portrait:** iPhone 14 Pro, iOS 17.3 (rootless), Laetus 3.5.1 and Relay. On-device tests covered URL, email, keypad, social and ASCII layouts, switching from light to dark and back in a test window, App Library and Bandcamp in light mode.\n\n**Spotlight:** Letters, numbers and symbols were tested after a reload. The cause of the occasional keyboard theme fallback is still unclear. Changing the selected presets while Spotlight is running hasn’t been verified.\n\n**Shortmoji:** With **Hide Spacebar Label** enabled, the themed spacebar stayed visible and the label stayed hidden on first open, while typing, after reopening the keyboard and when switching from 123 back to ABC. Tested in Settings, Spotlight, App Library and Bandcamp search on a rootless iPhone 14 Pro running iOS 17.3.\n\n**RootHide:** Built but not tested on device. Landscape, secure text fields and embedded Safari also remain unverified.",
           "useSpacing": true
         },
         {
@@ -54,12 +54,12 @@
         },
         {
           "class": "DepictionTableTextView",
-          "text": "0.3.1",
+          "text": "0.3.2",
           "title": "Version"
         },
         {
           "class": "DepictionTableTextView",
-          "text": "Dec 24, 2026",
+          "text": "Dec 31, 2026",
           "title": "Updated"
         },
         {
@@ -88,6 +88,15 @@
       "class": "DepictionStackView",
       "tabname": "Changelog",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "0.3.2 · Dec 31, 2026"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Fixes the gray stock spacebar that could cover a theme when Shortmoji’s Hide Spacebar Label was enabled. The label stays hidden.",
+          "useSpacing": true
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "0.3.1 · Dec 24, 2026"
